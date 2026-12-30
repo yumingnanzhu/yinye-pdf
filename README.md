@@ -47,9 +47,15 @@ curl -fsSL https://raw.githubusercontent.com/yumingnanzhu/yinye-pdf/main/install
 
 </details>
 
-![左侧为英文原页，右侧为印页排出的中文。两栏正文、分隔线和航线图保留在原位置](docs/preview.png)
+## 整版对照 · 阿波罗 11 号返航特报
 
-*虚构的轮渡新闻。示例使用预设的原文框和译文，由印页排版引擎生成。图中的站名原样保留。该图只展示排版效果，不能用于评价 OCR 或机器翻译准确率。*
+[![左为英文原版，右为印页排出的中文。五栏头版包含通栏标题、三张历史照片、分栏报道、图注和飞行日程表。](docs/preview.jpg)](docs/apollo-11.pdf)
+
+**[打开双页 PDF](docs/apollo-11.pdf)**　·　[放大对照图](docs/preview.jpg)
+
+第 1 页是英文，第 2 页是中文。可放大查看月面照片下方的署名、三栏报道的断行和右侧表格的日期，也可以搜索“静海基地”。
+
+这是根据 NASA [任务记录](https://www.nasa.gov/history/apollo-11-mission-overview/)和[时间表](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm)创作的模拟头版。三张照片由 NASA 提供（AS11-40-5875、S69-39593、AS11-44-6642），参见[图片使用说明](https://www.nasa.gov/nasa-brand-center/images-and-media/)。样例预设英文文字框和中文译文，由印页完成中文排版，用来展示版面保留效果，不衡量 OCR 或机器翻译准确率。
 
 ## 它怎么处理一页报纸
 
@@ -60,7 +66,7 @@ curl -fsSL https://raw.githubusercontent.com/yumingnanzhu/yinye-pdf/main/install
 
 ## 从源码手动安装（开发者可选）
 
-使用一行安装的读者可跳过手动配置，直接阅读[使用与导出](#使用与导出)。仓库不含模型权重、原报、译稿、用户缓存、凭据、字体文件和编译好的程序。下面以 Windows PowerShell 为例。
+使用一行安装的读者可跳过手动配置，直接阅读[使用与导出](#使用与导出)。仓库不含模型权重、用户原件与译稿、私人缓存、凭据、独立字体文件和编译好的程序。下面以 Windows PowerShell 为例。
 
 ### 1. 准备环境
 
@@ -85,7 +91,7 @@ $py = ".\.venv\Scripts\python.exe"
 
 字体脚本先在 `runtime/fonts/` 查找 `NotoSerifSC-VF.ttf` 和 `NotoSansSC-VF.ttf`，再查找 Windows 字体目录。若缺失，请从 [Noto Serif SC](https://fonts.google.com/noto/specimen/Noto+Serif+SC) 和 [Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) 获取含 `wght` 轴的可变 TTF，按上面的文件名放好后重试。生成四个静态字重可能需要几分钟。
 
-**想先看排版？** 字体准备好后，运行 `& $py tests/demo.py` 即可重新生成上方对照图。无需模型、样报或 Colab。
+**重建整版样例**　字体准备好后，运行 `& $py tests/demo.py`。脚本从 `docs/apollo-11.pdf` 读取三张原图，离线重建 PDF 和对照图，核对译文、缺字、文字框碰撞和照片像素。无需翻译模型或 Colab。
 
 ### 2. 准备识别和翻译组件
 

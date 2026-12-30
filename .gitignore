@@ -42,7 +42,7 @@
 !/tests/setup_test.py
 /docs/*
 !/docs/*.md
-!/docs/preview.png
+!/docs/preview.jpg
 
 # Never add weights, documents, credentials, user projects or built binaries.
 **/.env*
@@ -55,6 +55,7 @@
 **/*.pt
 **/*.bin
 **/*.pdf
+!/docs/apollo-11.pdf
 **/*.sqlite*
 **/*.pem
 **/*.key

@@ -47,9 +47,15 @@ The default folder is `.yinye` in your home directory. Set `YINYE_HOME` to the a
 
 </details>
 
-![English clipping on the left and Chinese output on the right. Both keep the two columns, divider and route map.](docs/preview.png)
+## Full front page · Apollo 11 returns home
 
-*This fictional ferry story uses preset text boxes and translations. YinYe rendered the Chinese page and preserved the station names in the map. The example demonstrates layout and does not measure OCR or translation quality.*
+[![English on the left, Chinese on the right. A five-column front page with a banner headline, three historical photographs, news stories, captions and a flight log.](docs/preview.jpg)](docs/apollo-11.pdf)
+
+**[Open the two-page PDF](docs/apollo-11.pdf)**　·　[Enlarge the comparison](docs/preview.jpg)
+
+Page 1 is in English and page 2 is in Chinese. Zoom in to compare the photo credits, the three-column science story and the dates in the flight log. Search for “静海基地” on the Chinese page.
+
+This original mock front page draws on NASA’s [mission overview](https://www.nasa.gov/history/apollo-11-mission-overview/) and [timeline](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm). Photographs courtesy of NASA (AS11-40-5875, S69-39593 and AS11-44-6642). See the [media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). YinYe typeset the Chinese page from preset source boxes and translations. The sample demonstrates layout preservation and does not measure OCR or translation accuracy.
 
 ## How it handles a newspaper page
 
@@ -60,7 +66,7 @@ The default folder is `.yinye` in your home directory. Set `YINYE_HOME` to the a
 
 ## Optional manual setup for developers
 
-After one-command setup, skip to [Using the workbench](#using-the-workbench). The repository excludes model weights, original publications, translations, private caches, credentials, font binaries and compiled programs. The interface is in Simplified Chinese. These manual steps use Windows PowerShell.
+After one-command setup, skip to [Using the workbench](#using-the-workbench). The repository excludes model weights, users’ documents and translations, private caches, credentials, standalone font files and compiled programs. The interface is in Simplified Chinese. These manual steps use Windows PowerShell.
 
 ### 1. Set up Python and fonts
 
@@ -85,7 +91,7 @@ $py = ".\.venv\Scripts\python.exe"
 
 The font builder looks for `NotoSerifSC-VF.ttf` and `NotoSansSC-VF.ttf` in `runtime/fonts/`, then in the Windows Fonts directory. If missing, download variable TTFs with a `wght` axis from [Noto Serif SC](https://fonts.google.com/noto/specimen/Noto+Serif+SC) and [Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC). Place them under the filenames above and rerun the script. Generating the four static weights can take a few minutes.
 
-**Try the layout engine first.** Once the fonts are ready, run `& $py tests/demo.py` to regenerate the comparison above. No models, newspaper files or Colab account are needed.
+**Rebuild the sample.** Once the fonts are ready, run `& $py tests/demo.py`. The script reuses the three photos embedded in `docs/apollo-11.pdf`, rebuilds both files offline and checks text readback, glyphs, collisions and photo pixels. No translation models or Colab account are needed.
 
 ### 2. Choose components
 
