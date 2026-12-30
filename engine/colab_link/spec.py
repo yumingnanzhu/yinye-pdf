@@ -84,9 +84,15 @@ def seconds(cap,rate):
 def install():
     """Return only the named Colab CLI environment, never an executable from an imported document."""
     home=Path.home()
-    choices=[home/'AppData/Roaming/uv/tools/google-colab-cli',home/'AppData/Local/uv/tools/google-colab-cli',
+    choices=[Path(__file__).resolve().parents[2]/'runtime/colab',
+             home/'AppData/Roaming/uv/tools/google-colab-cli',home/'AppData/Local/uv/tools/google-colab-cli',
              home/'pipx/venvs/google-colab-cli',home/'.local/share/uv/tools/google-colab-cli']
     for parent in choices:
-        exe=parent/'Scripts/python.exe'
-        if exe.is_file() and (parent/'Lib/site-packages/colab_cli/runtime.py').is_file():return exe
+        if os.name=='nt':
+            exe=parent/'Scripts/python.exe'
+            present=(parent/'Lib/site-packages/colab_cli/runtime.py').is_file()
+        else:
+            exe=parent/'bin/python'
+            present=any((parent/'lib').glob('python*/site-packages/colab_cli/runtime.py'))
+        if exe.is_file() and present:return exe
     return None

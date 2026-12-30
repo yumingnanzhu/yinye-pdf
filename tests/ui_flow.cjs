@@ -25,6 +25,9 @@ const rendered=(s='#main')=>element(s).innerHTML
 run(js.slice(0,js.indexOf('load().catch(e=>')))
 async function tests(){
     await run('load()')
+    assert.equal(run('initialProvider({colab:true,engine:false,modelSize:0})'),'colab')
+    assert.equal(run('initialProvider({colab:true,engine:true,modelSize:1})'),'offline')
+    assert.equal(run('initialProvider({colab:false,engine:false})'),'offline')
     assert.match(rendered(),/本机离线/)
     assert.match(rendered(),/Colab 云端/)
     assert.match(rendered(),/核验报告/)

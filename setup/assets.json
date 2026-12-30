@@ -1,0 +1,184 @@
+[
+  {
+    "group": "ocr",
+    "path": "models/official_models/PP-DocLayoutV3/inference.json",
+    "url": "https://huggingface.co/PaddlePaddle/PP-DocLayoutV3/resolve/241f8bdfc77a7c7bee915a5057aaee58c235a8d3/inference.json",
+    "size": 1196890,
+    "gitBlob": "5fd3ae9d9615dd36cd2134551a3bcc60d222ed21"
+  },
+  {
+    "group": "ocr",
+    "path": "models/official_models/PP-DocLayoutV3/inference.pdiparams",
+    "url": "https://huggingface.co/PaddlePaddle/PP-DocLayoutV3/resolve/241f8bdfc77a7c7bee915a5057aaee58c235a8d3/inference.pdiparams",
+    "size": 130806572,
+    "sha256": "70bd316b0582769ec968829fd1feb1a6a58b7c941b938327e551b6b12b45c137"
+  },
+  {
+    "group": "ocr",
+    "path": "models/official_models/PP-DocLayoutV3/inference.yml",
+    "url": "https://huggingface.co/PaddlePaddle/PP-DocLayoutV3/resolve/241f8bdfc77a7c7bee915a5057aaee58c235a8d3/inference.yml",
+    "size": 1482,
+    "gitBlob": "ed7472400b398e0e0e032893f7986b32692980e7"
+  },
+  {
+    "group": "ocr",
+    "path": "models/official_models/PP-OCRv6_small_det/inference.json",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det/resolve/106c97591b235f607453300d9fc8c1cad1b25488/inference.json",
+    "size": 229307,
+    "gitBlob": "c3805787b0f6dc65189991f52c0a2ca757918113"
+  },
+  {
+    "group": "ocr",
+    "path": "models/official_models/PP-OCRv6_small_det/inference.pdiparams",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det/resolve/106c97591b235f607453300d9fc8c1cad1b25488/inference.pdiparams",
+    "size": 9817888,
+    "sha256": "5043d4ccc8d63402ccea8feefcee4db57077431a873e78d2191836a178a492da"
+  },
+  {
+    "group": "ocr",
+    "path": "models/official_models/PP-OCRv6_small_det/inference.yml",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det/resolve/106c97591b235f607453300d9fc8c1cad1b25488/inference.yml",
+    "size": 885,
+    "gitBlob": "9ce7e05c2621f968d47d4011c04c30cbd91be173"
+  },
+  {
+    "group": "ocr",
+    "path": "models/official_models/PP-OCRv6_small_rec/inference.json",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec/resolve/bd619643acac4b9650c040234da8d944476ee3f1/inference.json",
+    "size": 208004,
+    "gitBlob": "89267025ba75ceca5c06787979079406a9d92591"
+  },
+  {
+    "group": "ocr",
+    "path": "models/official_models/PP-OCRv6_small_rec/inference.pdiparams",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec/resolve/bd619643acac4b9650c040234da8d944476ee3f1/inference.pdiparams",
+    "size": 21074618,
+    "sha256": "406e1e689c9a7fbb04178007a3fe10cf852afe7bf8bb3bc6dbb9d532b13bd907"
+  },
+  {
+    "group": "ocr",
+    "path": "models/official_models/PP-OCRv6_small_rec/inference.yml",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec/resolve/bd619643acac4b9650c040234da8d944476ee3f1/inference.yml",
+    "size": 150579,
+    "gitBlob": "f1887595d177511e6af56fabd0baa25756d33bd8"
+  },
+  {
+    "group": "ocr",
+    "path": "models/official_models/PP-OCRv6_tiny_det/inference.json",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_det/resolve/d3177d4e5551463292a61e27cfca2b53e7c3fe9d/inference.json",
+    "size": 229184,
+    "gitBlob": "56ddf4c08ad72e179d03a0caffdf794df5ffa47c"
+  },
+  {
+    "group": "ocr",
+    "path": "models/official_models/PP-OCRv6_tiny_det/inference.pdiparams",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_det/resolve/d3177d4e5551463292a61e27cfca2b53e7c3fe9d/inference.pdiparams",
+    "size": 1718055,
+    "sha256": "853f7ed317d4f2f80de646842e5bbc32f9d39c601562cbe466cda42e4bafb1b1"
+  },
+  {
+    "group": "ocr",
+    "path": "models/official_models/PP-OCRv6_tiny_det/inference.yml",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_det/resolve/d3177d4e5551463292a61e27cfca2b53e7c3fe9d/inference.yml",
+    "size": 883,
+    "gitBlob": "28dccd0baa8a939287aaa410cbacdbc94b2e0925"
+  },
+  {
+    "group": "ocr",
+    "path": "models/official_models/PP-OCRv6_tiny_rec/inference.json",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_rec/resolve/0736086f72f666350ebcdc0c3a504eeac89cdfad/inference.json",
+    "size": 108959,
+    "gitBlob": "a99e3694b20c1c6d584cf33850f69416fe83cce4"
+  },
+  {
+    "group": "ocr",
+    "path": "models/official_models/PP-OCRv6_tiny_rec/inference.pdiparams",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_rec/resolve/0736086f72f666350ebcdc0c3a504eeac89cdfad/inference.pdiparams",
+    "size": 4420410,
+    "sha256": "bb2f8f54d1e25f28c71b6fa4fe23f5940e159cae27fbee96155c99f822156e57"
+  },
+  {
+    "group": "ocr",
+    "path": "models/official_models/PP-OCRv6_tiny_rec/inference.yml",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_rec/resolve/0736086f72f666350ebcdc0c3a504eeac89cdfad/inference.yml",
+    "size": 55571,
+    "gitBlob": "85905320b166ff9fd95efbb69d1b0107f8ea3150"
+  },
+  {
+    "group": "offline",
+    "path": "models/HY-MT1.5-7B-Q4_K_M.gguf",
+    "url": "https://huggingface.co/tencent/HY-MT1.5-7B-GGUF/resolve/126325496bc8e3575f1d8615b8ca951d8483f206/HY-MT1.5-7B-Q4_K_M.gguf",
+    "size": 4624649312,
+    "sha256": "fc87637e4dd29547811a28170770c2ac17725fb7690b7c4aafa4f463c3e77568"
+  },
+  {
+    "group": "offline",
+    "path": "models/HY-MT-License.txt",
+    "url": "https://huggingface.co/tencent/HY-MT1.5-7B-GGUF/resolve/126325496bc8e3575f1d8615b8ca951d8483f206/License.txt",
+    "size": 16270,
+    "gitBlob": "1b502c594266512e3f80deb4e021b9b52024f671"
+  },
+  {
+    "group": "editor",
+    "path": "models/Qwen3.5-9B-Q4_K_M.gguf",
+    "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf",
+    "size": 5680522464,
+    "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"
+  },
+  {
+    "group": "font",
+    "path": "runtime/fonts/NotoSansSC-VF.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+    "size": 17772300,
+    "gitBlob": "fb0637bafbcd804fe32152370a1225990745b4bc"
+  },
+  {
+    "group": "font",
+    "path": "runtime/fonts/OFL-NotoSansSC.txt",
+    "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosanssc/OFL.txt",
+    "size": 4388,
+    "gitBlob": "1c9f43281b8f216c5461fe9ac729afbade7724e4"
+  },
+  {
+    "group": "font",
+    "path": "runtime/fonts/NotoSerifSC-VF.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf",
+    "size": 25125512,
+    "gitBlob": "eab063faf229160a52d3760f5555150e4eb9e5bf"
+  },
+  {
+    "group": "font",
+    "path": "runtime/fonts/OFL-NotoSerifSC.txt",
+    "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notoserifsc/OFL.txt",
+    "size": 4350,
+    "gitBlob": "94d1bf7b52481343e2983fb7751e8b7abe1ea07b"
+  },
+  {
+    "group": "cpu",
+    "path": "runtime/setup/llama-b13791-bin-win-cpu-x64.zip",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13791/llama-b13791-bin-win-cpu-x64.zip",
+    "size": 27819774,
+    "sha256": "6a8ebb9ff26303a1d1516026c5b41f7d6db43658968a5edc743eacb748d2baf4"
+  },
+  {
+    "group": "vulkan",
+    "path": "runtime/setup/llama-b13791-bin-win-vulkan-x64.zip",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13791/llama-b13791-bin-win-vulkan-x64.zip",
+    "size": 31223593,
+    "sha256": "8b8e6a763365fbc0a1cbe3d782defa2e6dcc46b00cc744d49846df38b7ef238f"
+  },
+  {
+    "group": "macos",
+    "path": "runtime/setup/llama-b13791-bin-macos-arm64.tar.gz",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13791/llama-b13791-bin-macos-arm64.tar.gz",
+    "size": 17968692,
+    "sha256": "c9f4df19633a383999d9821a9293bfccdfee9f6465f95b92e5dd751756788621"
+  },
+  {
+    "group": "linux",
+    "path": "runtime/setup/llama-b13791-bin-ubuntu-x64.tar.gz",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13791/llama-b13791-bin-ubuntu-x64.tar.gz",
+    "size": 24874296,
+    "sha256": "231c2c3a7c6390f41f88a6de35aaa21fc6e6fc969e66981aeb3eecc79ab25884"
+  }
+]

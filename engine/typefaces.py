@@ -1,4 +1,4 @@
-"""Instantiate the two variable Windows Noto SC families locally. No web font or download."""
+"""Instantiate local Noto SC variable fonts without network access."""
 from pathlib import Path
 import os
 DEST=Path(__file__).resolve().parents[1]/'runtime'/'fonts'
@@ -15,7 +15,7 @@ def prepare():
         if not source.is_file():
             source=Path(os.environ.get('WINDIR','C:/Windows'))/'Fonts'/filename
         if not source.is_file():
-            raise FileNotFoundError(f'Place {filename} in {DEST} or install the variable font in Windows.')
+            raise FileNotFoundError(f'Place {filename} in {DEST}.')
         print(source,weight,flush=True)
         f=TTFont(source,recalcTimestamp=False)
         instantiateVariableFont(f,{'wght':weight},inplace=True,optimize=False)

@@ -82,7 +82,7 @@ def environment():
 def report():
     path=ROOT/'output/核验报告.html'
     if not path.is_file() or path.resolve()!=path:abort(404)
-    os.startfile(str(path))
+    webbrowser.open(path.resolve().as_uri())
     return jsonify(ok=True)
 
 @app.get('/api/<uid>/colab-preview')
@@ -191,7 +191,12 @@ def compare_file(uid,kind):
 @app.post('/api/<uid>/folder')
 def folder(uid):
     work=home(uid);edition(work)
-    os.startfile(str(OUTPUT))
+    if os.name=='nt':
+        os.startfile(str(OUTPUT))
+    else:
+        tool='open' if sys.platform=='darwin' else 'xdg-open'
+        if not shutil.which(tool):raise ValueError('请手动打开输出目录 '+str(OUTPUT))
+        subprocess.Popen([tool,str(OUTPUT)],stdin=subprocess.DEVNULL)
     return jsonify(ok=True)
 @app.get('/api/<uid>/audit')
 def audit(uid):
@@ -325,21 +330,23 @@ def launch():
             c=http.client.HTTPConnection('127.0.0.1',port,timeout=.18)
             c.request('GET','/ready');resp=c.getresponse();data=resp.read(400);c.close()
             if marker.encode() in data:
+                print(url,flush=True)
                 if not headless:webbrowser.open(url)
                 return
         except (OSError,http.client.HTTPException):pass
         try:server=make_server('127.0.0.1',port,app,threaded=True);break
         except (SystemExit,OSError):continue
     if server is None:raise OSError('没有空闲的本机端口')
-    if not headless:webbrowser.open(url)
     print(url,flush=True)
+    if not headless:webbrowser.open(url)
     server.serve_forever()
 if __name__=='__main__':
     try:launch()
+    except KeyboardInterrupt:pass
     except BaseException:
         CACHE.mkdir(exist_ok=True)
         (CACHE/'startup.log').write_text(traceback.format_exc(),encoding='utf8')
-        if '--headless' not in sys.argv:
+        if os.name=='nt' and '--headless' not in sys.argv:
             import ctypes
             ctypes.windll.user32.MessageBoxW(0,'启动未完成，请查看项目 data 文件夹中的 startup.log。','印页',16)
         raise

@@ -1,0 +1,5 @@
+-r ../requirements.txt
+PyMuPDF==2.1
+# Support the layout detectors and geometric postprocessing.
+scipy>=1.15,<2
+shapely>=2.1,<3

@@ -1158,9 +1158,13 @@ async function monitor(){
     try{await refresh()}catch(e){if(state.active)fail(e)}
     finally{refreshing=false}
 }
+function initialProvider(env){
+    return env?.colab && !(env.engine && env.modelSize) ? 'colab' : 'offline';
+}
 async function load(){
     await Promise.all([fetchLibrary(),api('/api/environment').then(e=>state.env=e)]);
     state.enhance=Boolean(state.env?.editorSize);
+    state.provider=initialProvider(state.env);
     await route();
     setInterval(()=>{if(state.active)monitor()},1250);
     setInterval(()=>{if(!state.active)monitor()},8000);

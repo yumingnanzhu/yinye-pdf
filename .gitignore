@@ -10,6 +10,18 @@
 !/web/
 !/tests/
 !/docs/
+!/setup/
+!/install.ps1
+!/install.sh
+/setup/*
+!/setup/assets.json
+!/setup/provision.py
+!/setup/verify.py
+!/setup/app.in
+!/setup/cloud.in
+!/setup/*.lock
+!/setup/entry.py
+!/setup/README.md
 /engine/*
 !/engine/*.py
 !/engine/*.cs
@@ -27,6 +39,7 @@
 !/tests/cloud_test.py
 !/tests/ui_flow.cjs
 !/tests/demo.py
+!/tests/setup_test.py
 /docs/*
 !/docs/*.md
 !/docs/preview.png

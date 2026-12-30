@@ -4,7 +4,7 @@ import os, sys, time, subprocess, http.client, socket, json, secrets, threading,
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from scan import ROOT,CACHE,read,store
-BIN=ROOT/'runtime'/'llama'/'llama-server.exe'
+BIN=ROOT/'runtime'/'llama'/('llama-server.exe' if os.name=='nt' else 'llama-server')
 GGUF=ROOT/'models'/'HY-MT1.5-7B-Q4_K_M.gguf'
 VERSION='hy7/v4'
 def loop_port():
@@ -37,7 +37,10 @@ class Model:
         args=[str(BIN),'-m',str(self.weights),'--offline','--host','127.0.0.1','--port',str(self.port),'--api-key',self.key,'--no-webui','--no-slots','--no-warmup','-ngl','0' if self.cpu else '99','-c',str(2048*self.slots),'-np',str(self.slots),'-t','5','-tb','5','--cache-ram','0','-b','512','-ub','256','--log-verbosity','2']
         if self.qwen:args.extend(['--reasoning','off'])
         if self.cpu:args.extend(['--device','none'])
-        self.proc=subprocess.Popen(args,cwd=BIN.parent,stdin=subprocess.DEVNULL,stdout=self.log,stderr=self.log,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        env=os.environ.copy()
+        if sys.platform.startswith('linux'):
+            env['LD_LIBRARY_PATH']=str(BIN.parent)+os.pathsep+env.get('LD_LIBRARY_PATH','') if env.get('LD_LIBRARY_PATH') else str(BIN.parent)
+        self.proc=subprocess.Popen(args,cwd=BIN.parent,env=env,stdin=subprocess.DEVNULL,stdout=self.log,stderr=self.log,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         atexit.register(self.close)
         for i in range(360):
             if self.proc.poll() is not None:break
