@@ -1,0 +1,14 @@
+# Reference environment: CPython 3.13 x64, Windows.
+Flask>=3.1,<4
+Werkzeug>=3.1,<4
+numpy>=2.1,<2.4
+opencv-contrib-python==4.10.0.84
+PyMuPDF>=1.26,<3
+Pillow>=11,<13
+fonttools>=4.57,<5
+paddlepaddle==3.3.1
+paddleocr==3.7.0
+paddlex==3.7.0
+requests>=2.32,<3
+# Independent PDF readback in the tests
+pypdfium2>=5,<6
