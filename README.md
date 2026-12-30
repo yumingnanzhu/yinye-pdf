@@ -1,8 +1,51 @@
 # 印页 · YinYe PDF
 
-**简体中文** · [English](README.en.md)　｜　Windows x64 · 英文 PDF → 简体中文 PDF　｜　[MIT 许可证](LICENSE)
+**简体中文** · [English](README.en.md)　｜　英文 PDF → 简体中文 PDF　｜　[MIT 许可证](LICENSE)
 
 印页把英文报纸、杂志和扫描件译成可搜索的中文 PDF。它沿用原页的栏目、标题层级、图注与版线，在原来的文字区域重新安排中文换行、字距和字号。可在本机离线翻译，也可逐次确认后将文字交给 Google Colab 上的翻译模型。
+
+## 一行安装，自动打开本机网页
+
+按系统复制一行到终端。首次需要联网，脚本会自动准备独立的 Python、依赖、字体、OCR 和本机翻译模型。无需预装 Python 或 Git。默认下载的 [混元 HY-MT1.5 7B](https://huggingface.co/tencent/HY-MT1.5-7B-GGUF/blob/main/License.txt) 约 4.62 GB，请先确认模型许可适用于你的用途和地区，建议预留至少 12 GB 磁盘空间。
+
+**Windows x64 · PowerShell**　[查看脚本](install.ps1)
+
+```powershell
+irm https://raw.githubusercontent.com/yumingnanzhu/yinye-pdf/main/install.ps1 | iex
+```
+
+**Linux x64（glibc）或 Apple 芯片 Mac · 终端**　[查看脚本](install.sh)　实验性支持，尚未在这两个系统上完整实装。
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/yumingnanzhu/yinye-pdf/main/install.sh | sh
+```
+
+安装完成后，保留终端窗口，在网页上选择 PDF。若浏览器没有弹出，打开终端显示的 `http://127.0.0.1:端口/`。在网页点「退出印页」可结束服务。下载中断时，重新运行相同命令即可续传模型。
+
+**下次打开**　直接使用下表中的本地命令，离线模式无需联网。
+
+| 系统 | 启动命令 |
+| --- | --- |
+| Windows PowerShell | `& "$HOME\.yinye\start.cmd"` |
+| Linux / macOS | `~/.yinye/start` |
+
+<details>
+<summary>只用 Colab、加装校译模型或更改安装目录</summary>
+
+在运行上面的安装命令前，先在同一终端设置 `YINYE_MODE`。PowerShell 用 `$env:YINYE_MODE="colab"`，Linux / macOS 用 `export YINYE_MODE=colab`。
+
+| 值 | 安装内容 |
+| --- | --- |
+| `offline`（默认） | 本机识别、排版与混元翻译，准备完成后可断网使用 |
+| `colab` | 本机识别和排版，加装 Colab 客户端，跳过本机翻译模型 |
+| `both` | 同时安装默认离线组件和 Colab 客户端 |
+| `full` | 在默认离线组件基础上加装约 5.68 GB 的 Qwen 校译模型 |
+
+首次使用 Colab，在安装目录运行 `Colab-Login.cmd`（Windows）或 `./colab-login`（Linux / macOS）登录。安装不会申请 GPU。翻译时须预览并确认发送，可能扣减计算单元。更换模式重装会保留已下载的组件。
+
+默认安装到用户主目录的 `.yinye`。可预设 `YINYE_HOME` 为单独的空目录绝对路径，之后使用该目录中的启动命令。`YINYE_NO_BROWSER=1` 可关闭自动弹出浏览器。用户文件和译稿也在安装目录中，删除前请备份 `data/`、`output/` 和 `proof/`。
+
+</details>
 
 ![左侧为英文原页，右侧为印页排出的中文。两栏正文、分隔线和航线图保留在原位置](docs/preview.png)
 
@@ -15,9 +58,9 @@
 - **排版**　中文在原文字框内重新分行。程序检查文字层、缺字、越界、重叠和图片覆盖风险，并尝试为明确匹配的转版文章建立双向链接。
 - **校阅**　原文与译文并排查看，按 Ctrl+F 查找，定位疑点、改字或框选漏译区域。保存草稿后点「导出修订」生成新 PDF。
 
-## 快速开始
+## 从源码手动安装（开发者可选）
 
-本仓库提供源码。**不包含模型权重、原报、译稿、用户缓存、账号凭据、字体文件和编译好的程序**。应用界面使用简体中文。下面的命令在项目根目录的 PowerShell 中执行。
+使用一行安装的读者可跳过手动配置，直接阅读[使用与导出](#使用与导出)。仓库不含模型权重、原报、译稿、用户缓存、凭据、字体文件和编译好的程序。下面以 Windows PowerShell 为例。
 
 ### 1. 准备环境
 
@@ -66,7 +109,9 @@ $py = ".\.venv\Scripts\python.exe"
 
 本机服务只监听 `127.0.0.1`，默认从 18637 端口开始查找空闲端口，自动打开浏览器。点「本机环境」检查组件。也可以运行 `.\engine\build_launcher.ps1` 编译 Windows 启动器 `印页.exe`，后者仍依赖 Python 环境。已有环境可将解释器绝对路径写入本地文件 `runtime/python-path.txt`，启动器优先使用 `.venv`。
 
-在「翻译工作台」选择 PDF 和识别精度，再选翻译方式。输出在 `output/pdf/`。关掉浏览器标签页不会结束后台任务，要彻底退出请点「退出印页」。
+## 使用与导出
+
+在「翻译工作台」选择 PDF 和识别精度，再选翻译方式。输出在安装目录的 `output/pdf/`。关掉浏览器标签页不会结束后台任务，要彻底退出请点「退出印页」。
 
 | 模式 | 数据和费用 |
 | --- | --- |
@@ -91,6 +136,7 @@ Colab 可能扣减计算单元。每轮默认预算 1 个，可设 0.5 至 15 �
 ## 验证和代码结构
 
 ```powershell
+& $py -X utf8 -B tests/setup_test.py
 & $py -X utf8 -B tests/regression.py
 & $py -X utf8 -B tests/cloud_test.py
 node tests/ui_flow.cjs

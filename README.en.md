@@ -1,8 +1,51 @@
 # YinYe PDF · 印页
 
-[简体中文](README.md) · **English**　｜　Windows x64 · English PDF → Simplified Chinese PDF　｜　[MIT License](LICENSE)
+[简体中文](README.md) · **English**　｜　English PDF → Simplified Chinese PDF　｜　[MIT License](LICENSE)
 
 YinYe translates newspapers, magazines and scanned articles into searchable Chinese PDFs. It places Chinese text back into the original columns, adjusts line breaks and spacing, and preserves photographs and illustrations. Translation can run offline on your computer or, with explicit confirmation, on Google Colab.
+
+## Install and open the local web app with one command
+
+Paste one command into your terminal. The first run needs internet access. It sets up a private Python environment, dependencies, fonts, OCR and offline translation. No existing Python or Git installation is required. The default [HY-MT1.5 7B model](https://huggingface.co/tencent/HY-MT1.5-7B-GGUF/blob/main/License.txt) is about 4.62 GB. Check its license and regional restrictions before downloading. Allow at least 12 GB of free disk space.
+
+**Windows x64 · PowerShell**　[Review the script](install.ps1)
+
+```powershell
+irm https://raw.githubusercontent.com/yumingnanzhu/yinye-pdf/main/install.ps1 | iex
+```
+
+**Linux x64 (glibc) or Apple silicon Mac · Terminal**　[Review the script](install.sh)　Experimental. Full installation on these systems has yet to be tested.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/yumingnanzhu/yinye-pdf/main/install.sh | sh
+```
+
+Keep the terminal open and select a PDF in the browser. If the browser doesn't open, use the `http://127.0.0.1:port/` address printed in the terminal. Select **退出印页** to stop the server. If a model download is interrupted, run the same command again to resume.
+
+**Start again** with the local command below. Offline mode works without an internet connection after setup.
+
+| System | Start command |
+| --- | --- |
+| Windows PowerShell | `& "$HOME\.yinye\start.cmd"` |
+| Linux / macOS | `~/.yinye/start` |
+
+<details>
+<summary>Colab, optional revision model and custom install location</summary>
+
+Set `YINYE_MODE` in the same terminal before running the install command. Use `$env:YINYE_MODE="colab"` in PowerShell or `export YINYE_MODE=colab` on Linux / macOS.
+
+| Value | Components |
+| --- | --- |
+| `offline` (default) | Local OCR, layout and HY-MT translation |
+| `colab` | Local OCR and layout, plus the Colab client. Skips local translation weights |
+| `both` | Default offline components and the Colab client |
+| `full` | Default offline components and the optional Qwen revision model (another 5.68 GB) |
+
+For Colab, sign in once by running `Colab-Login.cmd` on Windows or `./colab-login` on Linux / macOS from the installation folder. Setup never allocates a GPU. Cloud translation requires a preview and confirmation and may consume compute units. Changing modes preserves existing components.
+
+The default folder is `.yinye` in your home directory. Set `YINYE_HOME` to the absolute path of a dedicated empty folder to use another location. Use the start command in that folder for subsequent launches. Set `YINYE_NO_BROWSER=1` to disable automatic browser launch. Back up `data/`, `output/` and `proof/` before removing the installation folder.
+
+</details>
 
 ![English clipping on the left and Chinese output on the right. Both keep the two columns, divider and route map.](docs/preview.png)
 
@@ -15,9 +58,9 @@ YinYe translates newspapers, magazines and scanned articles into searchable Chin
 - **Fit and check.** Reflow Chinese within the original text regions. Check text readback, missing glyphs, page bounds, overlaps and possible image intrusion. Add two-way links when the continuation of an article can be matched across pages.
 - **Review.** Compare the original and translation side by side. Use Ctrl+F to find a passage, edit text or draw a box around a missed region. Save the draft and export the revised PDF.
 
-## Quick start
+## Optional manual setup for developers
 
-This is a source distribution. **Model weights, original publications, translations, private caches, credentials, font binaries and compiled programs are excluded.** The application interface is in Simplified Chinese. Run the following commands in PowerShell. Initial dependency and model setup generally requires network access.
+After one-command setup, skip to [Using the workbench](#using-the-workbench). The repository excludes model weights, original publications, translations, private caches, credentials, font binaries and compiled programs. The interface is in Simplified Chinese. These manual steps use Windows PowerShell.
 
 ### 1. Set up Python and fonts
 
@@ -66,7 +109,9 @@ For Colab, install with `uv tool install google-colab-cli==0.8.1`, then run `col
 
 The service binds to `127.0.0.1`, looks for a free port starting at 18637 and opens your browser. Check **本机环境** (local environment) for missing components. Optionally, run `.\engine\build_launcher.ps1` to compile the Windows launcher `印页.exe`. It still needs Python. To reuse an existing interpreter, write its absolute path to the local file `runtime/python-path.txt`. The launcher checks `.venv` first.
 
-Open **翻译工作台** (workbench), choose a PDF and select an OCR mode. Output goes to `output/pdf/`. Open **对照校阅** to compare the pages, **校订文字** to edit and **导出修订** to export changes. Closing the tab leaves background jobs running. Select **退出印页** to exit.
+## Using the workbench
+
+Open **翻译工作台** (workbench), choose a PDF and select an OCR mode. Output goes to `output/pdf/` under the installation folder. Open **对照校阅** to compare the pages, **校订文字** to edit and **导出修订** to export changes. Closing the tab leaves background jobs running. Select **退出印页** to exit.
 
 | Mode | Data and costs |
 | --- | --- |
@@ -91,6 +136,7 @@ Small type, interrupted columns, text over artwork, proper names and units remai
 ## Testing and source layout
 
 ```powershell
+& $py -X utf8 -B tests/setup_test.py
 & $py -X utf8 -B tests/regression.py
 & $py -X utf8 -B tests/cloud_test.py
 node tests/ui_flow.cjs
