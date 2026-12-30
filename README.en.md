@@ -1,6 +1,6 @@
 # YinYe PDF · 印页
 
-[简体中文](README.md) · **English**　｜　Windows x64 · English PDF → Simplified Chinese PDF
+[简体中文](README.md) · **English**　｜　Windows x64 · English PDF → Simplified Chinese PDF　｜　[MIT License](LICENSE)
 
 YinYe translates newspapers, magazines and scanned articles into searchable Chinese PDFs. It places Chinese text back into the original columns, adjusts line breaks and spacing, and preserves photographs and illustrations. Translation can run offline on your computer or, with explicit confirmation, on Google Colab.
 
@@ -21,12 +21,20 @@ This is a source distribution. **Model weights, original publications, translati
 
 ### 1. Set up Python and fonts
 
-The development environment uses Windows x64 and CPython 3.13. You can reuse a compatible environment.
+YinYe was developed and tested with **Python 3.13 (64-bit)** on 64-bit Windows. If you already have this version, you can use it directly. Otherwise, download the Windows 64-bit installer for Python 3.13 from [python.org](https://www.python.org/downloads/windows/).
+
+Run this command in PowerShell to check your installation. You should see `3.13.x 64-bit`. The patch number can vary.
+
+```powershell
+python -c "import sys, struct; print(sys.version.split()[0], str(struct.calcsize('P') * 8) + '-bit')"
+```
+
+If you have multiple Python versions installed, you can use `py -3.13` in place of `python` to check the version and create the virtual environment. You can also reuse a compatible virtual environment.
 
 ```powershell
 git clone https://github.com/yumingnanzhu/yinye-pdf.git
 cd yinye-pdf
-py -3.13 -m venv .venv
+python -m venv .venv
 $py = ".\.venv\Scripts\python.exe"
 & $py -m pip install -r requirements.txt
 & $py engine/typefaces.py
@@ -90,4 +98,10 @@ node tests/ui_flow.cjs
 
 Generate the fonts before testing. The UI test also requires Node.js. These checks do not start translation models or allocate Colab runtimes. Tests requiring the private newspaper fixtures are skipped in a public checkout.
 
-`engine/` contains the recognition, translation and typesetting pipeline. `engine/colab_link/` manages cloud communication. `web/` contains the workbench. Dependencies, fonts and models have their own licenses and terms. See the linked upstream projects.
+`engine/` contains the recognition, translation and typesetting pipeline. `engine/colab_link/` manages cloud communication. `web/` contains the workbench.
+
+## License
+
+YinYe's original code and documentation are available under the [MIT License](LICENSE). You may use, modify, distribute and sell them. Include the copyright and permission notices in all copies or substantial portions of the software.
+
+Third-party dependencies, fonts and models retain their own licenses. YinYe directly uses [PyMuPDF](https://github.com/pymupdf/PyMuPDF), which is available under AGPL-3.0 or a commercial license. Before distributing an application that includes PyMuPDF or deploying it as a network service, check [Artifex's licensing guidance](https://artifex.com/licensing) for applicable source disclosure obligations or commercial licensing requirements.

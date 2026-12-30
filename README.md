@@ -1,6 +1,6 @@
 # 印页 · YinYe PDF
 
-**简体中文** · [English](README.en.md)　｜　Windows x64 · 英文 PDF → 简体中文 PDF
+**简体中文** · [English](README.en.md)　｜　Windows x64 · 英文 PDF → 简体中文 PDF　｜　[MIT 许可证](LICENSE)
 
 印页把英文报纸、杂志和扫描件译成可搜索的中文 PDF。它沿用原页的栏目、标题层级、图注与版线，在原来的文字区域重新安排中文换行、字距和字号。可在本机离线翻译，也可逐次确认后将文字交给 Google Colab 上的翻译模型。
 
@@ -21,12 +21,20 @@
 
 ### 1. 准备环境
 
-开发环境为 Windows x64 和 CPython 3.13。已有兼容环境时可以复用。首次安装依赖和准备模型通常需要联网。
+本项目在 64 位 Windows 上使用 **Python 3.13（64 位）** 开发和测试。如果已经安装，可以直接使用。需要安装时，请从 [Python 官网](https://www.python.org/downloads/windows/) 选择 Python 3.13 的 Windows 64 位安装程序。
+
+在 PowerShell 中运行下面的命令。看到 `3.13.x 64-bit` 即表示版本和位数符合开发环境，末尾的小版本号可以不同。
+
+```powershell
+python -c "import sys, struct; print(sys.version.split()[0], str(struct.calcsize('P') * 8) + '-bit')"
+```
+
+如果电脑上装了多个 Python 版本，可以用 `py -3.13` 代替 `python` 来检查版本和创建虚拟环境。已有兼容虚拟环境时可以复用。首次安装依赖和准备模型通常需要联网。
 
 ```powershell
 git clone https://github.com/yumingnanzhu/yinye-pdf.git
 cd yinye-pdf
-py -3.13 -m venv .venv
+python -m venv .venv
 $py = ".\.venv\Scripts\python.exe"
 & $py -m pip install -r requirements.txt
 & $py engine/typefaces.py
@@ -90,4 +98,8 @@ node tests/ui_flow.cjs
 
 测试需要已生成的字体，界面测试还需要 Node.js。它们不会加载翻译模型或申请 Colab 实例。依赖私有样报的用例在公开版中自动跳过。`engine/` 包含识别、翻译和排版引擎，`engine/colab_link/` 负责云端通信，`web/` 包含工作台界面。
 
-依赖、字体与模型各自的许可和使用条件见对应项目。
+## 许可证
+
+印页的原创代码和文档采用 [MIT 许可证](LICENSE)。你可以使用、修改、分发和商业使用这些内容。复制或分发软件的全部或实质性部分时，请保留版权声明和许可声明。
+
+第三方依赖、字体和模型各自的许可条款仍然适用。印页直接使用的 [PyMuPDF](https://github.com/pymupdf/PyMuPDF) 提供 AGPL-3.0 和商业授权两种选择。分发包含 PyMuPDF 的应用或将其部署为网络服务前，请查阅 [Artifex 授权说明](https://artifex.com/licensing)，确认适用的源码提供义务或商业授权要求。
